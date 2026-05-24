@@ -1,0 +1,6 @@
+@DentisFlow_HostAddress = http://localhost:5140
+
+GET {{DentisFlow_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
