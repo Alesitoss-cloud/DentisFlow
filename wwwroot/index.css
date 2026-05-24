@@ -1,0 +1,178 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f5f1ea;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+/* CONTENEDOR */
+
+.dashboard {
+    width: 1200px;
+    height: 700px;
+    background: #fdfaf6;
+    border-radius: 35px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 90px;
+    background: #f3ece4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #9c7b5d;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+    .menu i {
+        width: 55px;
+        height: 55px;
+        background: white;
+        border-radius: 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #9c7b5d;
+        font-size: 20px;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+        .menu i:hover {
+            transform: translateY(-5px);
+            background: #e7d7c6;
+        }
+
+/* CONTENIDO */
+
+.contenido {
+    flex: 1;
+    padding: 40px;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .header h1 {
+        font-size: 42px;
+        color: #5e4632;
+    }
+
+    .header p {
+        color: #9c8a78;
+        margin-top: 5px;
+    }
+
+    .header button {
+        border: none;
+        background: #d8b89c;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 18px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+/* CARD PRINCIPAL */
+
+.card-principal {
+    margin-top: 40px;
+    background: #efe3d7;
+    border-radius: 35px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info {
+    width: 50%;
+}
+
+    .info h2 {
+        font-size: 40px;
+        color: #5a4332;
+    }
+
+    .info p {
+        margin-top: 20px;
+        color: #7e6b5a;
+        line-height: 1.6;
+    }
+
+    .info button {
+        margin-top: 25px;
+        border: none;
+        background: #c79f7a;
+        color: white;
+        padding: 15px 25px;
+        border-radius: 18px;
+        cursor: pointer;
+    }
+
+.imagen img {
+    width: 260px;
+}
+
+/* TARJETAS */
+
+.cards {
+    display: flex;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    flex: 1;
+    background: white;
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05);
+}
+
+    .card h3 {
+        color: #8b6b53;
+        margin-bottom: 20px;
+    }
+
+    .card span {
+        font-size: 40px;
+        font-weight: bold;
+        color: #5b4635;
+    }
+
+    .card p {
+        margin-top: 10px;
+        color: #9b8b7c;
+    }
