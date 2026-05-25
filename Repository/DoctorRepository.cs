@@ -63,7 +63,7 @@ namespace DentisFlow.Repository
             var query = @"INSERT INTO Doctor
                     (idEspecialidad, nombre, apellidoP, apellidoM, telefono, direccion, correo, fechaNacimiento)
                     VALUES
-                    (@idEspecialidad, @nombre, @apellidoP, @apellidoM, @telefono, @direccion, @correo, fechaNacimiento)";
+                    (@idEspecialidad, @nombre, @apellidoP, @apellidoM, @telefono, @direccion, @correo, @fechaNacimiento)";
 
             await con.ExecuteAsync(query, doctor);
         }

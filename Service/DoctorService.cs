@@ -4,11 +4,11 @@ using DentisFlow.Models;
 
 namespace DentisFlow.Service
 {
-    public class MaestroService : IDoctorService
+    public class DoctorService : IDoctorService
     {
         private readonly IDoctorRepository _repository;
 
-        public MaestroService(IDoctorRepository repository)
+        public DoctorService(IDoctorRepository repository)
         {
             _repository = repository;
         }
