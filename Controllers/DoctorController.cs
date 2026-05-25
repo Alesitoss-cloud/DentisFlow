@@ -7,12 +7,12 @@ namespace DentisFlow.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class PacienteController : ControllerBase
+    public class DoctorController : ControllerBase
     {
-        private readonly IPacienteService _service;
+        private readonly IDoctorService _service;
 
         //Constructor de la clase
-        public PacienteController(IPacienteService service)
+        public DoctorController(IDoctorService service)
         {
             _service = service;
         }
@@ -20,27 +20,27 @@ namespace DentisFlow.Controllers
 
 
         [HttpGet]
-        public async Task<IEnumerable<Paciente>> GetAll()
+        public async Task<IEnumerable<Doctor>> GetAll()
         {
             return await _service.GetAll();
         }
         [HttpGet("{id}")]
-        public async Task<Paciente?> GetById(int id)
+        public async Task<Doctor?> GetById(int id)
         {
             return await _service.GetById(id);
         }
 
         [HttpPut("{id}")]
-        public async Task Update(int id, [FromBody] Paciente paciente)
+        public async Task Update(int id, [FromBody] Doctor doctor)
         {
-            paciente.idPaciente = id;
-            await _service.Update(paciente);
+            doctor.idDoctor = id;
+            await _service.Update(doctor);
         }
 
         [HttpPost]
-        public async Task Create([FromBody] Paciente paciente)
+        public async Task Create([FromBody] Doctor doctor)
         {
-            await _service.Create(paciente);
+            await _service.Create(doctor);
         }
 
         [HttpDelete("{id}")]
