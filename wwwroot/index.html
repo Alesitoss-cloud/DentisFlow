@@ -3,166 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Principal</title>
-
-    <link rel="stylesheet" href="index.css">
-
-    <!-- Iconos -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Clínica Dental - Dr. Maria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <div class="contenedor">
-
-        <!-- ENCABEZADO -->
-        <div class="header">
-            <div>
-                <h1>Todos mis pacientes</h1>
-                <p>87 pacientes registrados</p>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <!-- Tooth SVG Logo -->
+                <svg class="icon-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C10.5 2 9.5 3.5 9 5C8.5 6.5 7.5 7.5 6 8C4 8.7 3 10.5 3 13C3 16.5 4.5 19 6.5 21C7.5 22 9 22 10 20C10.5 19 11.5 19 12 19C12.5 19 13.5 19 14 20C15 22 16.5 22 17.5 21C19.5 19 21 16.5 21 13C21 10.5 20 8.7 18 8C16.5 7.5 15.5 6.5 15 5C14.5 3.5 13.5 2 12 2Z" />
+                </svg>
             </div>
 
-            <button class="btn">
-                <i class="fa-solid fa-plus"></i>
-                Nuevo paciente
-            </button>
-        </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" id="menu-dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                        <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
 
-        <!-- TABLA -->
-        <div class="tabla">
+                <a href="#" class="nav-item" id="menu-pacientes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                        <circle cx="12" cy="13" r="2" />
+                        <path d="M8 18c0-1.5 1.8-3 4-3s4 1.5 4 3" />
+                    </svg>
+                    <span>Pacientes</span>
+                </a>
 
-            <!-- TITULOS -->
-            <div class="fila titulo">
-                <div>Paciente</div>
-                <div>Última cita</div>
-                <div>Próx. cita</div>
-                <div>Presupuesto</div>
+                <a href="#" class="nav-item" id="menu-pagos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
+                        <line x1="2" y1="10" x2="22" y2="10" />
+                        <line x1="6" y1="14" x2="10" y2="14" />
+                    </svg>
+                    <span>Pagos</span>
+                </a>
+
+                <a href="#" class="nav-item" id="menu-cuenta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    <span>Cuenta</span>
+                </a>
+            </nav>
+
+            <div class="bottom-area">
+                <a href="#" class="nav-item logout" id="menu-salir">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                    </svg>
+                    <span>Salir</span>
+                </a>
             </div>
+        </aside>
 
-            <!-- PACIENTE -->
-            <div class="fila">
+        <!-- Main Dashboard Container -->
+        <main class="main-content">
+            <div class="inner-border-box">
+                <!-- Left Section (Calendar & Navigation) -->
+                <section class="left-pane">
+                    <div class="header-row">
+                        <h1 class="welcome-text">Buenos días, Dr. Maria.</h1>
+                        <button class="new-appointment-btn" id="btn-nueva-cita">
+                            Nueva Cita
+                            <span class="plus-box">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
 
-                <div class="paciente">
-                    <img src="https://i.pravatar.cc/50?img=32">
-                    <span>Sofía García</span><!DOCTYPE html>
-                    <html lang="es">
-                    <head>
-                        <meta charset="UTF-8">
-                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                        <title>Dashboard Moderno</title>
+                    <!-- Date and Location Display -->
+                    <div class="date-location-display">
+                        <div class="date-large">
+                            <span class="day-num">04</span>
+                            <span class="month-name">Febrero</span>
+                        </div>
+                        <div class="divider-line"></div>
+                        <div class="time-location">
+                            <span class="time-text">09:00</span>
+                            <span class="location-text">Culiacán, Sin.</span>
+                        </div>
+                    </div>
 
-                        <link rel="stylesheet" href="style.css">
+                    <!-- Month Selector Dropdown -->
+                    <div class="month-selector-wrapper">
+                        <button class="month-dropdown-btn" id="btn-select-month">
+                            Febrero
+                            <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="18 15 12 9 6 15" />
+                            </svg>
+                        </button>
+                    </div>
 
-                        <link rel="stylesheet"
-                              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-                    </head>
-                    <body>
+                    <!-- Calendar Grid -->
+                    <div class="calendar-grid-container">
+                        <!-- Column Headers -->
+                        <div class="calendar-header-cell">Lun</div>
+                        <div class="calendar-header-cell">Mar</div>
+                        <div class="calendar-header-cell">Mier</div>
+                        <div class="calendar-header-cell">Jue</div>
+                        <div class="calendar-header-cell">Vie</div>
+                        <div class="calendar-header-cell">Jue</div>
+                        <div class="calendar-header-cell">Sab</div>
+                        <div class="calendar-header-cell">Dom</div>
 
-                        <div class="dashboard">
+                        <!-- Row 1 -->
+                        <div class="calendar-cell cell-gray">1</div>
+                        <div class="calendar-cell cell-gray">2</div>
+                        <div class="calendar-cell cell-gray">3</div>
+                        <div class="calendar-cell cell-gray cell-highlight-today">
+                            <span class="today-bubble">4</span>
+                        </div>
+                        <div class="calendar-cell cell-gray">5</div>
+                        <div class="calendar-cell cell-gray">6</div>
+                        <div class="calendar-cell cell-gray">7</div>
+                        <div class="calendar-cell cell-gray">8</div>
 
-                            <!-- SIDEBAR -->
+                        <!-- Row 2 -->
+                        <div class="calendar-cell cell-muted-teal">1</div>
+                        <div class="calendar-cell cell-teal">2</div>
+                        <div class="calendar-cell cell-gray">3</div>
+                        <div class="calendar-cell cell-muted-teal">4</div>
+                        <div class="calendar-cell cell-gray">5</div>
+                        <div class="calendar-cell cell-gray">6</div>
+                        <div class="calendar-cell cell-gray">7</div>
+                        <div class="calendar-cell cell-gray">8</div>
 
-                            <div class="sidebar">
+                        <!-- Row 3 -->
+                        <div class="calendar-cell cell-gray">1</div>
+                        <div class="calendar-cell cell-gray">2</div>
+                        <div class="calendar-cell cell-gray">3</div>
+                        <div class="calendar-cell cell-gray">4</div>
+                        <div class="calendar-cell cell-teal">5</div>
+                        <div class="calendar-cell cell-gray">6</div>
+                        <div class="calendar-cell cell-gray">7</div>
+                        <div class="calendar-cell cell-gray">8</div>
 
-                                <div class="logo">
-                                    MediCare
-                                </div>
+                        <!-- Row 4 -->
+                        <div class="calendar-cell cell-gray">1</div>
+                        <div class="calendar-cell cell-gray">2</div>
+                        <div class="calendar-cell cell-gray">3</div>
+                        <div class="calendar-cell cell-pink">4</div>
+                        <div class="calendar-cell cell-pink">5</div>
+                        <div class="calendar-cell cell-gray">6</div>
+                        <div class="calendar-cell cell-empty"></div>
+                        <div class="calendar-cell cell-empty"></div>
+                    </div>
+                </section>
 
-                                <div class="menu">
+                <!-- Right Section (Timeline & Patient cards) -->
+                <section class="right-pane">
+                    <h2 class="section-title">Pacientes: Hoy 04 Febrero</h2>
 
-                                    <i class="fa-solid fa-house"></i>
-                                    <i class="fa-regular fa-user"></i>
-                                    <i class="fa-regular fa-calendar"></i>
-                                    <i class="fa-regular fa-folder"></i>
-                                    <i class="fa-solid fa-gear"></i>
-
-                                </div>
-
-                            </div>
-
-                            <!-- CONTENIDO -->
-
-                            <div class="contenido">
-
-                                <!-- HEADER -->
-
-                                <div class="header">
-
-                                    <div>
-                                        <h1>Dashboard</h1>
-                                        <p>Bienvenido de nuevo</p>
-                                    </div>
-
-                                    <button>
-                                        Nuevo paciente
-                                    </button>
-
-                                </div>
-
-                                <!-- CARD PRINCIPAL -->
-
-                                <div class="card-principal">
-
-                                    <div class="info">
-
-                                        <h2>Control de pacientes</h2>
-
-                                        <p>
-                                            Administra citas, historiales y seguimiento
-                                            de forma moderna y sencilla.
-                                        </p>
-
-                                        <button>
-                                            Ver detalles
-                                        </button>
-
-                                    </div>
-
-                                    <div class="imagen">
-                                        <img src="https://cdn-icons-png.flaticon.com/512/2785/2785482.png">
-                                    </div>
-
-                                </div>
-
-                                <!-- TARJETAS -->
-
-                                <div class="cards">
-
-                                    <div class="card">
-
-                                        <h3>Pacientes</h3>
-
-                                        <span>87</span>
-
-                                        <p>Registrados</p>
-
-                                    </div>
-
-                                    <div class="card">
-
-                                        <h3>Citas</h3>
-
-                                        <span>14</span>
-
-                                        <p>Hoy</p>
-
-                                    </div>
-
-                                    <div class="card">
-
-                                        <h3>Ingresos</h3>
-
-                                        <span>$12K</span>
-
-                                        <p>Mensuales</p>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
+                    <div class="timeline-grid">
+                        <!-- Row 1: Active Card -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card active">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
                         </div>
 
-                    </body>
-                </html>
+                        <!-- Row 2 -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
+                        </div>
+
+                        <!-- Row 3 -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
+                        </div>
+
+                        <!-- Row 4 -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
+                        </div>
+
+                        <!-- Row 5 -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
+                        </div>
+
+                        <!-- Row 6 -->
+                        <div class="time-cell">09:00</div>
+                        <div class="patient-card">
+                            <div class="card-turno">Turno: 1MAT</div>
+                            <div class="card-name">Juliana Mary Gonzales Avila</div>
+                            <div class="card-service">Limpieza Dental</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Appointment Modal -->
+    <div class="modal-overlay" id="appointment-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Nueva Cita</h2>
+                <button class="close-modal-btn" id="btn-close-modal">&times;</button>
+            </div>
+            <form class="modal-form" id="appointment-form">
+                <div class="form-group">
+                    <label for="form-doctor">Doctor</label>
+                    <select id="form-doctor" required>
+                        <!-- Populated via API -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="form-paciente">Paciente</label>
+                    <div class="input-row">
+                        <select id="form-paciente" required style="flex: 1;">
+                            <!-- Populated via API -->
+                        </select>
+                        <button type="button" class="btn-secondary" id="btn-add-paciente">+ Paciente</button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-fecha">Fecha</label>
+                        <input type="date" id="form-fecha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-hora">Hora</label>
+                        <input type="time" id="form-hora" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="form-estado">Estado</label>
+                    <select id="form-estado">
+                        <option value="Programada">Programada</option>
+                        <option value="Confirmada">Confirmada</option>
+                        <option value="Completada">Completada</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-form">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Cita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Patient Modal -->
+    <div class="modal-overlay" id="patient-modal">
+        <div class="modal-container patient-modal-container">
+            <div class="modal-header">
+                <h2>Registrar Paciente</h2>
+                <button class="close-modal-btn" id="btn-close-patient-modal">&times;</button>
+            </div>
+            <form class="modal-form" id="patient-form">
+                <div class="form-group">
+                    <label for="pat-nombre">Nombre(s)</label>
+                    <input type="text" id="pat-nombre" required placeholder="Ej. Juan">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pat-apellidoP">Apellido Paterno</label>
+                        <input type="text" id="pat-apellidoP" required placeholder="Ej. Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="pat-apellidoM">Apellido Materno</label>
+                        <input type="text" id="pat-apellidoM" required placeholder="Ej. Gómez">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pat-telefono">Teléfono</label>
+                        <input type="tel" id="pat-telefono" required placeholder="Ej. 6671234567">
+                    </div>
+                    <div class="form-group">
+                        <label for="pat-correo">Correo Electrónico</label>
+                        <input type="email" id="pat-correo" required placeholder="Ej. juan@correo.com">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pat-direccion">Dirección</label>
+                    <input type="text" id="pat-direccion" required placeholder="Ej. Av. Álvaro Obregón 123">
+                </div>
+                <div class="form-group">
+                    <label for="pat-nacimiento">Fecha de Nacimiento</label>
+                    <input type="date" id="pat-nacimiento" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="btn-cancel-patient-form">Cancelar</button>
+                    <button type="submit" class="btn-submit">Registrar Paciente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
