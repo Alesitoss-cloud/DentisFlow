@@ -1,21 +1,25 @@
-﻿/* Color System & General Variables */
+/* Color System & General Variables */
 :root {
-    --bg-page: #d4deda; /* Sage green page background */
-    --bg-container: #d4deda; /* Matches page background for seamless desktop app look */
-    --border-color: #3b423f; /* Slate charcoal for borders */
-    --text-primary: #3b423f; /* Slate charcoal for text */
-    --text-muted: #5d6763; /* Muted text color */
+    --bg-page: #d4deda;          /* Sage green page background */
+    --bg-container: #d4deda;     /* Matches page background for seamless desktop app look */
+    --border-color: #3b423f;     /* Slate charcoal for borders */
+    --text-primary: #3b423f;     /* Slate charcoal for text */
+    --text-muted: #5d6763;       /* Muted text color */
+    
     /* Active State Colors */
     --color-active-cyan: #3fa1b2; /* Dashboard active text & icons */
     --color-active-teal: #78afb7; /* Calendar selected state (blue-teal) */
-    --color-muted-teal: #a2c1c6; /* Calendar light-teal accent */
-    --color-active-pink: #d8c2c0; /* Calendar pink accent (beigey-pink) */
-    --color-active-blue: #1a9df2; /* Timeline selected card border */
+    --color-muted-teal: #a2c1c6;  /* Calendar light-teal accent */
+    --color-active-pink: #d8c2c0;  /* Calendar pink accent (beigey-pink) */
+    --color-active-blue: #1a9df2;  /* Timeline selected card border */
+    
     /* Cell & Card Backgrounds */
-    --bg-cell: #c4cfca; /* Gray calendar cell */
-    --bg-card: #cbd6d2; /* Patient card background */
+    --bg-cell: #c4cfca;          /* Gray calendar cell */
+    --bg-card: #cbd6d2;          /* Patient card background */
+    
     /* Fonts */
     --font-mono: 'JetBrains Mono', 'Space Mono', monospace;
+    
     /* Layout Sizes */
     --sidebar-width: 90px;
     --border-width: 1.5px;
@@ -97,28 +101,28 @@ body {
     cursor: pointer;
 }
 
-    .nav-item svg {
-        width: 24px;
-        height: 24px;
-        transition: stroke 0.2s ease, transform 0.2s ease;
-    }
+.nav-item svg {
+    width: 24px;
+    height: 24px;
+    transition: stroke 0.2s ease, transform 0.2s ease;
+}
 
-    /* Active & Hover Navigation States */
-    .nav-item:hover {
-        transform: translateY(-2px);
-    }
+/* Active & Hover Navigation States */
+.nav-item:hover {
+    transform: translateY(-2px);
+}
 
-    .nav-item.active {
-        color: var(--color-active-cyan);
-    }
+.nav-item.active {
+    color: var(--color-active-cyan);
+}
 
-        .nav-item.active svg {
-            stroke: var(--color-active-cyan);
-        }
+.nav-item.active svg {
+    stroke: var(--color-active-cyan);
+}
 
-    .nav-item.logout {
-        margin-top: auto;
-    }
+.nav-item.logout {
+    margin-top: auto;
+}
 
 /* Main Content Box */
 .main-content {
@@ -178,14 +182,14 @@ body {
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-    .new-appointment-btn:hover {
-        background-color: rgba(0, 0, 0, 0.03);
-        transform: scale(1.02);
-    }
+.new-appointment-btn:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    transform: scale(1.02);
+}
 
-    .new-appointment-btn:active {
-        transform: scale(0.98);
-    }
+.new-appointment-btn:active {
+    transform: scale(0.98);
+}
 
 .plus-box {
     display: flex;
@@ -196,10 +200,10 @@ body {
     border: var(--border-width) solid var(--border-color);
 }
 
-    .plus-box svg {
-        width: 12px;
-        height: 12px;
-    }
+.plus-box svg {
+    width: 12px;
+    height: 12px;
+}
 
 /* Date and Location Header Component */
 .date-location-display {
@@ -272,9 +276,9 @@ body {
     transition: background-color 0.2s ease;
 }
 
-    .month-dropdown-btn:hover {
-        background-color: rgba(0, 0, 0, 0.03);
-    }
+.month-dropdown-btn:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
 
 .icon-chevron {
     width: 14px;
@@ -284,7 +288,7 @@ body {
 /* Calendar Grid Styling */
 .calendar-grid-container {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
+    grid-template-columns: repeat(7, 1fr);
     border-top: var(--border-width) solid var(--border-color);
     border-left: var(--border-width) solid var(--border-color);
 }
@@ -312,11 +316,11 @@ body {
     transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s ease;
 }
 
-    .calendar-cell:not(.cell-empty):hover {
-        transform: scale(1.06);
-        z-index: 10;
-        filter: brightness(0.95);
-    }
+.calendar-cell:not(.cell-empty):hover {
+    transform: scale(1.06);
+    z-index: 10;
+    filter: brightness(0.95);
+}
 
 /* Grid Cell Color States */
 .cell-gray {
@@ -390,17 +394,17 @@ body {
     padding-bottom: 15px;
 }
 
-    /* Continuous vertical line running through the center of the first column */
-    .timeline-grid::before {
-        content: '';
-        position: absolute;
-        left: 24.25px; /* Center of the 50px column (50px / 2 = 25px - border-width/2) */
-        top: 0;
-        bottom: 0;
-        width: var(--border-width);
-        background-color: var(--border-color);
-        z-index: 1;
-    }
+/* Continuous vertical line running through the center of the first column */
+.timeline-grid::before {
+    content: '';
+    position: absolute;
+    left: 24.25px; /* Center of the 50px column (50px / 2 = 25px - border-width/2) */
+    top: 0;
+    bottom: 0;
+    width: var(--border-width);
+    background-color: var(--border-color);
+    z-index: 1;
+}
 
 .time-cell {
     position: relative;
@@ -427,20 +431,20 @@ body {
     cursor: pointer;
 }
 
-    .patient-card:hover {
-        transform: translateX(4px);
-        box-shadow: -4px 4px 0px rgba(59, 66, 63, 0.15);
-    }
+.patient-card:hover {
+    transform: translateX(4px);
+    box-shadow: -4px 4px 0px rgba(59, 66, 63, 0.15);
+}
 
-    /* Active State Card (Blue outline) */
-    .patient-card.active {
-        border: 2px solid var(--color-active-blue);
-        position: relative;
-    }
+/* Active State Card (Blue outline) */
+.patient-card.active {
+    border: 2px solid var(--color-active-blue);
+    position: relative;
+}
 
-        .patient-card.active:hover {
-            box-shadow: -4px 4px 0px rgba(26, 157, 242, 0.15);
-        }
+.patient-card.active:hover {
+    box-shadow: -4px 4px 0px rgba(26, 157, 242, 0.15);
+}
 
 .card-turno {
     font-size: 9px;
@@ -485,24 +489,24 @@ body {
         flex-direction: column;
         overflow-y: auto;
     }
-
+    
     .left-pane {
         width: 100%;
         border-right: none;
         border-bottom: var(--border-width) solid var(--border-color);
         height: auto;
     }
-
+    
     .right-pane {
         width: 100%;
         height: auto;
     }
-
+    
     body {
         overflow: auto;
         height: auto;
     }
-
+    
     .dashboard-wrapper {
         height: auto;
         min-height: 100vh;
@@ -526,10 +530,10 @@ body {
     transition: opacity 0.25s ease;
 }
 
-    .modal-overlay.show {
-        display: flex;
-        opacity: 1;
-    }
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
 
 .modal-container {
     background-color: var(--bg-container);
@@ -561,10 +565,10 @@ body {
     padding-bottom: 12px;
 }
 
-    .modal-header h2 {
-        font-size: 18px;
-        font-weight: 500;
-    }
+.modal-header h2 {
+    font-size: 18px;
+    font-weight: 500;
+}
 
 .close-modal-btn {
     background: transparent;
@@ -577,9 +581,9 @@ body {
     transition: transform 0.1s ease;
 }
 
-    .close-modal-btn:hover {
-        transform: scale(1.15);
-    }
+.close-modal-btn:hover {
+    transform: scale(1.15);
+}
 
 /* Modal Form Controls */
 .modal-form {
@@ -594,13 +598,13 @@ body {
     gap: 6px;
 }
 
-    .form-group label {
-        font-size: 11px;
-        font-weight: bold;
-        color: var(--text-primary);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
+.form-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
 
 .modal-form input[type="text"],
 .modal-form input[type="tel"],
@@ -628,11 +632,11 @@ body {
     padding-right: 36px;
 }
 
-    .modal-form input:focus,
-    .modal-form select:focus {
-        background-color: #f7faf9;
-        border-color: var(--color-active-cyan);
-    }
+.modal-form input:focus,
+.modal-form select:focus {
+    background-color: #f7faf9;
+    border-color: var(--color-active-cyan);
+}
 
 .form-row {
     display: grid;
@@ -667,14 +671,14 @@ body {
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-    .btn-submit:hover {
-        background-color: #272d2a;
-        transform: translateY(-1px);
-    }
+.btn-submit:hover {
+    background-color: #272d2a;
+    transform: translateY(-1px);
+}
 
-    .btn-submit:active {
-        transform: translateY(0);
-    }
+.btn-submit:active {
+    transform: translateY(0);
+}
 
 .btn-cancel {
     background: transparent;
@@ -688,10 +692,10 @@ body {
     transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-    .btn-cancel:hover {
-        background-color: rgba(0, 0, 0, 0.04);
-        transform: translateY(-1px);
-    }
+.btn-cancel:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+}
 
 .btn-secondary {
     background-color: #cbd6d2;
@@ -706,6 +710,7 @@ body {
     transition: background-color 0.2s ease;
 }
 
-    .btn-secondary:hover {
-        background-color: #b9c7c2;
-    }
+.btn-secondary:hover {
+    background-color: #b9c7c2;
+}
+

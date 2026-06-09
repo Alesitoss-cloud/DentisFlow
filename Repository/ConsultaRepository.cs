@@ -42,8 +42,7 @@ namespace DentisFlow.Repository
             using var con = new SqlConnection(cadenaSQL);
 
             var query = @"UPDATE Consulta
-                          SET idConsulta = @idConsulta,
-                              idCita = @idCita,
+                         SET  idCita = @idCita,
                               fechaConsulta = @fechaConsulta,
                               motivo = @motivo,
                               diagnostico = @diagnostico,
@@ -60,9 +59,9 @@ namespace DentisFlow.Repository
             using var con = new SqlConnection(cadenaSQL);
 
             var query = @"INSERT INTO Consulta
-                    (idConsulta, idCita, fechaConsulta, motivo, diagnostico, tratamiento, totalConsulta)
+                    (idCita, fechaConsulta, motivo, diagnostico, tratamiento, totalConsulta)
                     VALUES
-                    (@idConsulta, @idCita, @fechaConsulta, @motivo, @diagnostico, @tratamiento, @totalConsulta)";
+                    (@idCita, @fechaConsulta, @motivo, @diagnostico, @tratamiento, @totalConsulta)";
 
             await con.ExecuteAsync(query, consulta);
         }

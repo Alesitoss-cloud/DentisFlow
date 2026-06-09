@@ -42,8 +42,7 @@ namespace DentisFlow.Repository
             using var con = new SqlConnection(cadenaSQL);
 
             var query = @"UPDATE Cita
-                          SET idCita = @idCita,
-                              idDoctor = @idDoctor,
+                         SET  idDoctor = @idDoctor,
                               idPaciente = @idPaciente,
                               fecha = @fecha,
                               hora = @hora,

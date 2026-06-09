@@ -41,7 +41,7 @@ namespace DentisFlow.Repository
         {
             using var con = new SqlConnection(cadenaSQL);
 
-            var query = @"UPDATE Doctor
+            var query = @"UPDATE Paciente
                           SET nombre = @nombre,
                               apellidoP = @apellidoP,
                               apellidoM = @apellidoM,
@@ -49,7 +49,7 @@ namespace DentisFlow.Repository
                               direccion = @direccion,
                               correo = @correo,
                               fechaNacimiento = @fechaNacimiento
-                          WHERE idDoctor=@idDoctor";
+                          WHERE idPaciente=@idPaciente";
 
             await con.ExecuteAsync(query, paciente);
             //throw new NotImplementedException();
