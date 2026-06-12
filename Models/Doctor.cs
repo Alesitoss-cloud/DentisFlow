@@ -1,4 +1,4 @@
-﻿namespace DentisFlow.Models
+namespace DentisFlow.Models
 {
     public class Doctor
     {
@@ -10,7 +10,8 @@
         public string telefono { get; set; }
         public string direccion { get; set; }
         public string correo { get; set; }
-        public DateTime fechaNacimiento { get; set; }
+        public DateTime? fechaNacimiento { get; set; }
+        public string? licencia { get; set; }
 
     }
 }

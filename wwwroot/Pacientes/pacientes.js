@@ -21,6 +21,8 @@ let selectedPatientId = null;
 let searchFilter = "";
 let isEditMode = false;
 let isCreateMode = false;
+let currentAvances = [];
+let avanceFotoBase64 = "";
 
 // API GET Wrapper
 async function fetchPatients() {
@@ -77,6 +79,32 @@ async function deletePatient(id) {
     }
 }
 
+// Avance API Wrappers
+async function fetchAvances(idPaciente) {
+    try {
+        const response = await fetch(`${API_BASE}/Avance/Paciente/${idPaciente}`);
+        if (response.ok) return await response.json();
+        return [];
+    } catch (err) {
+        console.error("Error fetching avances:", err);
+        return [];
+    }
+}
+
+async function createAvance(avanceData) {
+    try {
+        const response = await fetch(`${API_BASE}/Avance`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(avanceData)
+        });
+        return response.ok;
+    } catch (err) {
+        console.error("Error creating avance:", err);
+        return false;
+    }
+}
+
 // Format ID Helper (e.g. 2026P01)
 function formatPatientCode(id) {
     const paddedId = String(id).padStart(2, '0');
@@ -124,6 +152,145 @@ function setupEventListeners() {
             renderPatientList(); // Remove active selections
             renderDetailPane();
         });
+    }
+
+    setupAvanceModalListeners();
+}
+
+function setupAvanceModalListeners() {
+    const btnClose = document.getElementById('btn-close-avance');
+    const btnCancel = document.getElementById('btn-cancel-avance');
+    const formAvance = document.getElementById('form-nuevo-avance');
+    const fileInput = document.getElementById('avance-foto');
+    const printBtn = document.getElementById('btn-print-avance');
+
+    const closeModal = () => document.getElementById('avance-modal').classList.remove('show');
+
+    if(btnClose) btnClose.addEventListener('click', closeModal);
+    if(btnCancel) btnCancel.addEventListener('click', closeModal);
+
+    if(fileInput) {
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const preview = document.getElementById('avance-foto-preview');
+            const img = preview.querySelector('img');
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    avanceFotoBase64 = event.target.result;
+                    img.src = avanceFotoBase64;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                avanceFotoBase64 = "";
+                preview.style.display = 'none';
+            }
+        });
+    }
+
+    if(formAvance) {
+        formAvance.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const idPaciente = document.getElementById('avance-paciente-id').value;
+            const data = {
+                idPaciente: parseInt(idPaciente),
+                fecha: document.getElementById('avance-fecha').value + "T00:00:00",
+                descripcion: document.getElementById('avance-desc').value,
+                foto: avanceFotoBase64
+            };
+            const success = await createAvance(data);
+            if(success) {
+                // reset form
+                formAvance.reset();
+                document.getElementById('avance-foto-preview').style.display = 'none';
+                avanceFotoBase64 = "";
+                // refresh list
+                await openAvanceModal(idPaciente);
+            } else {
+                alert("Error al guardar el avance.");
+            }
+        });
+    }
+
+    if(printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+    }
+}
+
+async function openAvanceModal(idPaciente) {
+    const elId = document.getElementById('avance-paciente-id');
+    if (!elId) {
+        alert("¡Hola! Tu navegador todavía tiene guardada la versión antigua de la página.\n\nPor favor, presiona Ctrl + F5 en tu teclado o cierra esta pestaña y vuelve a abrirla para que se descargue la nueva ventana de avances.");
+        return;
+    }
+    elId.value = idPaciente;
+    
+    // reset form
+    document.getElementById('form-nuevo-avance').reset();
+    document.getElementById('avance-foto-preview').style.display = 'none';
+    avanceFotoBase64 = "";
+    document.getElementById('avance-fecha').value = new Date().toISOString().split('T')[0];
+
+    // fetch data
+    currentAvances = await fetchAvances(idPaciente);
+    renderAvanceList();
+    preparePrintAvanceData(idPaciente);
+    
+    document.getElementById('avance-modal').classList.add('show');
+}
+
+function renderAvanceList() {
+    const listEl = document.getElementById('avance-list');
+    if(currentAvances.length === 0) {
+        listEl.innerHTML = `<p style="color: var(--text-muted); font-style: italic; font-size: 13px;">No hay avances registrados.</p>`;
+    } else {
+        listEl.innerHTML = currentAvances.map(a => {
+            const dateStr = formatDateForInput(a.fecha);
+            const imgHtml = a.foto ? `<img src="${a.foto}" style="max-width: 100%; max-height: 200px; border-radius: 4px; margin-top: 10px; display: block;">` : '';
+            return `
+                <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0;">
+                    <strong>Fecha:</strong> ${dateStr}
+                    <p style="margin: 10px 0 0 0;">${a.descripcion}</p>
+                    ${imgHtml}
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+function preparePrintAvanceData(idPaciente) {
+    const patient = patients.find(p => p.idPaciente == idPaciente);
+    if(patient) {
+        document.getElementById('print-avance-paciente').textContent = `${patient.nombre} ${patient.apellidoP} ${patient.apellidoM}`.toUpperCase();
+    }
+    
+    const d = new Date();
+    const formatter = new Intl.DateTimeFormat('es-MX', { month: 'long', day: 'numeric', year: 'numeric' });
+    let dateStr = formatter.format(d);
+    dateStr = dateStr.charAt(0).toUpperCase() + dateStr.slice(1).replace(' de ', ' ').replace(' de ', ', ');
+    document.getElementById('print-avance-fecha-reporte').textContent = dateStr;
+
+    const histEl = document.getElementById('print-avance-historial');
+    if(currentAvances.length === 0) {
+        histEl.innerHTML = `<p>No hay avances registrados para este paciente.</p>`;
+    } else {
+        histEl.innerHTML = currentAvances.map((a, idx) => {
+            const dateObj = new Date(a.fecha);
+            const dateS = formatter.format(dateObj);
+            const imgHtml = a.foto ? `<img src="${a.foto}" style="max-width: 300px; max-height: 300px; margin-top: 10px; display: block;">` : '';
+            const separator = idx < currentAvances.length - 1 
+                ? `<div style="margin: 20px 0; color: #000; font-family: 'JetBrains Mono', monospace; letter-spacing: -1px;">--------------------------------------------------</div>` 
+                : '';
+            return `
+                <div style="margin-bottom: 25px; font-size: 14px;">
+                    <strong>Fecha de Evaluación:</strong> ${dateS.charAt(0).toUpperCase() + dateS.slice(1)}<br><br>
+                    <p style="margin: 0; white-space: pre-wrap;">${a.descripcion}</p>
+                    ${imgHtml}
+                    ${separator}
+                </div>
+            `;
+        }).join('');
     }
 }
 
@@ -310,10 +477,16 @@ function renderDetailPane() {
                 <button type="button" class="btn-delete" id="btn-delete-patient">Eliminar Paciente</button>
                 <div style="display: flex; gap: 12px;">
                     <button type="button" class="btn-cancel" id="btn-close-view">Cerrar</button>
+                    <button type="button" class="btn-submit" id="btn-avance-patient" style="background: #2b784b;">📈 Avance</button>
                     <button type="button" class="btn-submit" id="btn-edit-patient">Editar Datos</button>
                 </div>
             </div>
         `;
+
+        // Action: Trigger Avance
+        document.getElementById('btn-avance-patient').addEventListener('click', () => {
+            openAvanceModal(patient.idPaciente);
+        });
 
         // Action: Trigger Edit Mode
         document.getElementById('btn-edit-patient').addEventListener('click', () => {

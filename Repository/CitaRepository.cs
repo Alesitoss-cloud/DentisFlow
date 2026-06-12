@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using DentisFlow.Models;
 using System.Data.SqlClient;
 
@@ -64,15 +64,23 @@ namespace DentisFlow.Repository
 
             await con.ExecuteAsync(query, cita);
         }
-
+        // Modificacion en delete a cita, porque para eliminar cita, si hay un pago asociado no se podria eliminar
         public async Task Delete(int id)
         {
             using var con = new SqlConnection(cadenaSQL);
 
-            var query = "DELETE FROM Cita WHERE idCita=@idCita";
+            var query = @"
+                -- Primero eliminar pagos asociados a las consultas de esta cita
+                DELETE FROM Pago WHERE idConsulta IN (SELECT idConsulta FROM Consulta WHERE idCita = @idCita);
+                
+                -- Luego eliminar las consultas de esta cita
+                DELETE FROM Consulta WHERE idCita = @idCita;
+                
+                -- Finalmente eliminar la cita
+                DELETE FROM Cita WHERE idCita=@idCita;
+            ";
 
             await con.ExecuteAsync(query, new { idCita = id });
-            //throw new NotImplementedException();
         }
     }
 }

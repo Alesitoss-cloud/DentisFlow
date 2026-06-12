@@ -259,6 +259,7 @@ body {
 
 /* Month Selector Dropdown */
 .month-selector-wrapper {
+    position: relative;
     margin-bottom: 25px;
 }
 
@@ -283,6 +284,36 @@ body {
 .icon-chevron {
     width: 14px;
     height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.month-dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--bg-container);
+    border: var(--border-width) solid var(--border-color);
+    z-index: 100;
+    min-width: 150px;
+    box-shadow: 4px 4px 0px rgba(59, 66, 63, 0.15);
+}
+
+.month-dropdown-content.show {
+    display: block;
+}
+
+.month-option {
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+    transition: background-color 0.15s ease;
+}
+
+.month-option:hover {
+    background-color: rgba(0, 0, 0, 0.05);
 }
 
 /* Calendar Grid Styling */
@@ -300,7 +331,7 @@ body {
     font-weight: 500;
     border-bottom: var(--border-width) solid var(--border-color);
     border-right: var(--border-width) solid var(--border-color);
-    background-color: transparent;
+    background-color: var(--bg-cell);
 }
 
 .calendar-cell {
@@ -322,26 +353,35 @@ body {
     filter: brightness(0.95);
 }
 
+.calendar-cell.cell-selected {
+    border: 2px solid var(--color-active-blue) !important;
+    z-index: 5;
+}
+
 /* Grid Cell Color States */
 .cell-gray {
     background-color: var(--bg-cell);
 }
 
-.cell-muted-teal {
-    background-color: var(--color-muted-teal);
+.cell-blue {
+    background-color: #3fa1b2;
+    color: #ffffff;
 }
 
-.cell-teal {
-    background-color: var(--color-active-teal);
+.cell-yellow {
+    background-color: #ffd633;
+    color: #3b423f;
 }
 
-.cell-pink {
-    background-color: var(--color-active-pink);
+.cell-red {
+    background-color: #ff5c5c;
+    color: #ffffff;
 }
 
 .cell-empty {
-    background-color: transparent;
-    border: none;
+    background-color: var(--bg-cell);
+    border-bottom: var(--border-width) solid var(--border-color);
+    border-right: var(--border-width) solid var(--border-color);
     cursor: default;
     pointer-events: none;
 }
@@ -446,6 +486,53 @@ body {
     box-shadow: -4px 4px 0px rgba(26, 157, 242, 0.15);
 }
 
+/* Card Header layout for Edit/Delete actions */
+.card-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-card-edit,
+.btn-card-delete {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    padding: 1px 4px;
+    cursor: pointer;
+    border: var(--border-width) solid var(--border-color);
+    background: transparent;
+    text-transform: uppercase;
+    font-weight: bold;
+    outline: none;
+    transition: background-color 0.1s ease;
+}
+
+.btn-card-edit {
+    background-color: #cbd6d2;
+    color: var(--text-primary);
+}
+
+.btn-card-edit:hover {
+    background-color: #aebdb8;
+}
+
+.btn-card-delete {
+    background-color: #e5b9b9;
+    color: #b13333;
+    border-color: #b13333;
+}
+
+.btn-card-delete:hover {
+    background-color: #d19f9f;
+}
+
 .card-turno {
     font-size: 9px;
     font-weight: bold;
@@ -464,6 +551,29 @@ body {
 .card-service {
     font-size: 10px;
     color: var(--text-muted);
+    padding-bottom: 2px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.card-service.state-programada {
+    border-bottom: 2.5px solid #e9c46a; /* Yellow */
+    color: #8c6a15;
+}
+
+.card-service.state-confirmada {
+    border-bottom: 2.5px solid #1a9df2; /* Blue */
+    color: #0c6ba8;
+}
+
+.card-service.state-completada {
+    border-bottom: 2.5px solid #2a9d8f; /* Green */
+    color: #1a6f64;
+}
+
+.card-service.state-cancelada {
+    border-bottom: 2.5px solid #e76f51; /* Red */
+    color: #a33b20;
 }
 
 /* Scrollbar Styling for Retro Cleanliness */
@@ -712,5 +822,31 @@ body {
 
 .btn-secondary:hover {
     background-color: #b9c7c2;
+}
+
+/* TomSelect Integration */
+.ts-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+.ts-control {
+    background-color: transparent !important;
+    border: var(--border-width) solid var(--border-color) !important;
+    border-radius: 0 !important;
+    font-family: var(--font-mono) !important;
+    color: var(--text-primary) !important;
+    padding: 8px 12px !important;
+    height: 38px !important;
+    box-shadow: none !important;
+}
+.ts-dropdown {
+    font-family: var(--font-mono) !important;
+    border: var(--border-width) solid var(--border-color) !important;
+    border-radius: 0 !important;
+    background-color: var(--bg-card) !important;
+}
+.ts-dropdown .active {
+    background-color: var(--color-active-teal) !important;
+    color: white !important;
 }
 

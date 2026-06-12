@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clínica Dental - Consultas</title>
+    <title>Medicamentos - DentisFlow</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
-    <link rel="stylesheet" href="pacientes.css?v=2">
+    <link rel="stylesheet" href="../Principal/style.css?v=4">
+    <link rel="stylesheet" href="../Pacientes/pacientes.css">
     <style>
-        .consultas-grid {
+        .pagos-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 20px;
@@ -18,7 +18,7 @@
             overflow-y: auto;
             max-height: calc(100vh - 100px);
         }
-        .consulta-card {
+        .pago-card {
             background: var(--bg-card);
             border: var(--border-width) solid var(--border-color);
             padding: 20px;
@@ -27,11 +27,11 @@
             gap: 10px;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .consulta-card:hover {
+        .pago-card:hover {
             transform: translateY(-2px);
             box-shadow: 4px 4px 0 var(--border-color);
         }
-        .consulta-header {
+        .pago-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -39,30 +39,50 @@
             padding-bottom: 10px;
             margin-bottom: 5px;
         }
-        .consulta-fecha {
+        .pago-fecha {
             font-family: var(--font-mono);
             font-weight: 700;
             color: var(--color-active-cyan);
         }
-        .consulta-total {
+        .pago-monto {
             font-weight: bold;
-            font-size: 1.1em;
-            background: var(--color-active-teal);
-            color: white;
+            font-size: 1.2em;
+            background: #e6f3eb; /* default light green */
+            color: #2b784b; /* dark green */
             padding: 2px 8px;
             border-radius: 4px;
         }
-        .consulta-item strong {
+        .pago-item strong {
             display: block;
             font-size: 0.85em;
             text-transform: uppercase;
             color: var(--text-muted);
             margin-bottom: 2px;
         }
-        .consulta-item span {
+        .pago-item span {
             font-size: 0.95em;
         }
+        
+        .badge-pendiente {
+            background-color: #fce8cc;
+            color: #b56c00;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .badge-pagado {
+            background-color: #d1f2de;
+            color: #1d6e3e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            display: inline-block;
+        }
     </style>
+    <script src="../Principal/auth.js?v=1"></script>
 </head>
 <body>
     <div class="dashboard-wrapper">
@@ -75,7 +95,7 @@
             </div>
             
             <nav class="nav-links">
-                <a href="index.html" class="nav-item" id="menu-dashboard">
+                <a href="../Principal/index.html" class="nav-item" id="menu-dashboard">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
                         <line x1="16" y1="2" x2="16" y2="6" />
@@ -84,7 +104,7 @@
                     </svg>
                     <span>Dashboard</span>
                 </a>
-                <a href="pacientes.html" class="nav-item" id="menu-pacientes">
+                <a href="../Pacientes/pacientes.html?v=3" class="nav-item" id="menu-pacientes">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                         <circle cx="12" cy="13" r="2" />
@@ -92,20 +112,27 @@
                     </svg>
                     <span>Pacientes</span>
                 </a>
-                <a href="#" class="nav-item active" id="menu-consultas">
+                <a href="../Consultas/consultas.html" class="nav-item" id="menu-consultas">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
                         <path d="M14 3v5h5M16 13H8M16 17H8M10 9H8" />
                     </svg>
                     <span>Consultas</span>
                 </a>
-                <a href="#" class="nav-item" id="menu-pagos">
+                <a href="../Pagos/pagos.html" class="nav-item" id="menu-pagos">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
                         <line x1="2" y1="10" x2="22" y2="10" />
                         <line x1="6" y1="14" x2="10" y2="14" />
                     </svg>
                     <span>Pagos</span>
+                </a>
+                
+                <a href="../Medicamentos/medicamentos.html" class="nav-item active" id="menu-medicamentos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.5-11.27l-5.69 5.69M2 22l6-6"/>
+                    </svg>
+                    <span>Medicamentos</span>
                 </a>
                 <a href="#" class="nav-item" id="menu-cuenta">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -114,9 +141,18 @@
                     </svg>
                     <span>Cuenta</span>
                 </a>
+                <a href="../Principal/registro.html" class="nav-item admin-only" id="menu-registro" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <line x1="20" y1="8" x2="20" y2="14" />
+                        <line x1="23" y1="11" x2="17" y2="11" />
+                    </svg>
+                    <span>Nuevo Dentista</span>
+                </a>
             </nav>
             <div class="bottom-area">
-                <a href="#" class="nav-item logout">
+                <a href="#" class="nav-item logout" id="menu-salir">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                         <polyline points="16 17 21 12 16 7" />
@@ -131,62 +167,79 @@
         <main class="main-content" style="display: flex; flex-direction: column;">
             <div class="inner-border-box" style="display: flex; flex-direction: column; padding: 0;">
                 <div class="header-row" style="padding: 20px; border-bottom: var(--border-width) solid var(--border-color);">
-                    <h1 class="welcome-text">Historial de Consultas</h1>
-                    <button class="new-appointment-btn" id="btn-nueva-consulta">
-                        Nueva Consulta
+                                        <div style="display: flex; align-items: center; gap: 20px;">
+                        <h1 class="welcome-text">Catálogo de Medicamentos</h1>
+                    </div>
+                    <button class="new-appointment-btn" id="btn-nuevo-medicamento">
+                        Nuevo Medicamento
                         <span class="plus-box">+</span>
                     </button>
                 </div>
                 
-                <div class="consultas-grid" id="consultas-list">
+                <!-- Search Bar -->
+                <div class="search-bar-row" style="padding: 15px 20px; border-bottom: 1px solid var(--border-color); display: flex; gap: 15px; background: #e9f0ee;">
+                    <div style="flex: 1; display: flex; align-items: center; background: white; border: 1px solid var(--border-color); padding: 5px 10px;">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="margin-right: 8px; color: var(--text-muted);">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="search-medicamento" placeholder="Buscar por nombre de medicamento..." style="border: none; outline: none; width: 100%; font-family: var(--font-mono); font-size: 13px;">
+                    </div>
+                </div>
+
+                <div class="pagos-grid" id="medicamentos-list">
                     <!-- Cards populated via JS -->
                 </div>
             </div>
         </main>
     </div>
 
-    <!-- Consulta Modal -->
-    <div class="modal-overlay" id="consulta-modal">
+    <!-- Medicamento Modal -->
+    <div class="modal-overlay" id="medicamento-modal">
         <div class="modal-container">
             <div class="modal-header">
-                <h2>Registrar Consulta</h2>
-                <button class="close-modal-btn" id="btn-close-consulta-modal">&times;</button>
+                <h2>Registrar Medicamento</h2>
+                <button class="close-modal-btn" id="btn-close-medicamento-modal">&times;</button>
             </div>
-            <form class="modal-form" id="consulta-form">
+            <form class="modal-form" id="medicamento-form">
                 <div class="form-group">
-                    <label for="cons-cita">Seleccionar Cita</label>
-                    <select id="cons-cita" required>
-                        <!-- Populated via API -->
-                    </select>
+                    <label for="med-nombre">Nombre Comercial / Sustancia Activa</label>
+                    <input type="text" id="med-nombre" required placeholder="Ej. Paracetamol 500mg">
                 </div>
                 <div class="form-group">
-                    <label for="cons-fecha">Fecha de Consulta</label>
-                    <input type="date" id="cons-fecha" required>
+                    <label for="med-descripcion">Descripción</label>
+                    <input type="text" id="med-descripcion" placeholder="Opcional. Ej. Analgésico y antipirético">
                 </div>
-                <div class="form-group">
-                    <label for="cons-motivo">Motivo</label>
-                    <input type="text" id="cons-motivo" required placeholder="Ej. Dolor de muela">
-                </div>
-                <div class="form-group">
-                    <label for="cons-diagnostico">Diagnóstico</label>
-                    <input type="text" id="cons-diagnostico" required placeholder="Ej. Caries profunda">
-                </div>
-                <div class="form-group">
-                    <label for="cons-tratamiento">Tratamiento</label>
-                    <input type="text" id="cons-tratamiento" required placeholder="Ej. Endodoncia">
-                </div>
-                <div class="form-group">
-                    <label for="cons-total">Total ($)</label>
-                    <input type="number" step="0.01" id="cons-total" required placeholder="0.00">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="med-unidad">Unidad / Presentación</label>
+                        <input type="text" id="med-unidad" placeholder="Ej. Caja con 20 tabletas">
+                    </div>
+                    <div class="form-group">
+                        <label for="med-costo">Costo Aproximado ($)</label>
+                        <input type="number" step="0.01" id="med-costo" required placeholder="0.00">
+                    </div>
                 </div>
                 <div class="form-actions">
-                    <button type="button" class="btn-cancel" id="btn-cancel-consulta-form">Cancelar</button>
-                    <button type="submit" class="btn-submit">Guardar Consulta</button>
-                </div>
+                    <button type="button" class="btn-cancel" id="btn-cancel-medicamento-form">Cancelar</button>
+                    <button type="submit" class="btn-submit">Guardar Medicamento</button>
             </form>
         </div>
     </div>
 
-    <script src="consultas.js?v=2"></script>
+    <script src="medicamentos.js?v=1"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+

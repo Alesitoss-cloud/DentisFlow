@@ -7,7 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/css/tom-select.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.2.2/dist/js/tom-select.complete.min.js"></script>
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <div class="dashboard-wrapper">
@@ -32,7 +34,7 @@
                     <span>Dashboard</span>
                 </a>
                 
-                <a href="pacientes.html" class="nav-item" id="menu-pacientes">
+                <a href="../Pacientes/pacientes.html" class="nav-item" id="menu-pacientes">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                         <circle cx="12" cy="13" r="2" />
@@ -41,7 +43,7 @@
                     <span>Pacientes</span>
                 </a>
                 
-                <a href="consultas.html" class="nav-item" id="menu-consultas">
+                <a href="../Consultas/consultas.html" class="nav-item" id="menu-consultas">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
                         <path d="M14 3v5h5M16 13H8M16 17H8M10 9H8" />
@@ -49,7 +51,7 @@
                     <span>Consultas</span>
                 </a>
                 
-                <a href="#" class="nav-item" id="menu-pagos">
+                <a href="../Pagos/pagos.html" class="nav-item" id="menu-pagos">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
                         <line x1="2" y1="10" x2="22" y2="10" />
@@ -58,12 +60,29 @@
                     <span>Pagos</span>
                 </a>
                 
+                <a href="../Medicamentos/medicamentos.html" class="nav-item" id="menu-medicamentos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.5-11.27l-5.69 5.69M2 22l6-6"/>
+                    </svg>
+                    <span>Medicamentos</span>
+                </a>
+                
                 <a href="#" class="nav-item" id="menu-cuenta">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                         <circle cx="12" cy="7" r="4" />
                     </svg>
                     <span>Cuenta</span>
+                </a>
+
+                <a href="registro.html" class="nav-item admin-only" id="menu-registro" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <line x1="20" y1="8" x2="20" y2="14" />
+                        <line x1="23" y1="11" x2="17" y2="11" />
+                    </svg>
+                    <span>Nuevo Dentista</span>
                 </a>
             </nav>
             
@@ -113,11 +132,25 @@
                     <!-- Month Selector Dropdown -->
                     <div class="month-selector-wrapper">
                         <button class="month-dropdown-btn" id="btn-select-month">
-                            Junio
+                            <span id="selected-month-text">Junio</span>
                             <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polyline points="18 15 12 9 6 15" />
+                                <polyline points="6 9 12 15 18 9" />
                             </svg>
                         </button>
+                        <div class="month-dropdown-content" id="month-dropdown-menu">
+                            <div class="month-option" data-month="0">Enero</div>
+                            <div class="month-option" data-month="1">Febrero</div>
+                            <div class="month-option" data-month="2">Marzo</div>
+                            <div class="month-option" data-month="3">Abril</div>
+                            <div class="month-option" data-month="4">Mayo</div>
+                            <div class="month-option" data-month="5">Junio</div>
+                            <div class="month-option" data-month="6">Julio</div>
+                            <div class="month-option" data-month="7">Agosto</div>
+                            <div class="month-option" data-month="8">Septiembre</div>
+                            <div class="month-option" data-month="9">Octubre</div>
+                            <div class="month-option" data-month="10">Noviembre</div>
+                            <div class="month-option" data-month="11">Diciembre</div>
+                        </div>
                     </div>
                     
                     <!-- Calendar Grid (rendered dynamically by app.js) -->
@@ -280,6 +313,7 @@
         </div>
     </div>
 
-    <script src="app.js?v=2"></script>
+    <script src="auth.js"></script>
+    <script src="app.js?v=6"></script>
 </body>
 </html>

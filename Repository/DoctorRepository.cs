@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using DentisFlow.Models;
 using System.Data.SqlClient;
 
@@ -49,11 +49,11 @@ namespace DentisFlow.Repository
                               telefono = @telefono,
                               direccion = @direccion,
                               correo = @correo,
-                              fechaNacimiento = @fechaNacimiento
+                              fechaNacimiento = @fechaNacimiento,
+                              licencia = @licencia
                           WHERE idDoctor=@idDoctor";
 
             await con.ExecuteAsync(query, doctor);
-            //throw new NotImplementedException();
         }
 
         public async Task Create(Doctor doctor)
@@ -61,9 +61,9 @@ namespace DentisFlow.Repository
             using var con = new SqlConnection(cadenaSQL);
 
             var query = @"INSERT INTO Doctor
-                    (idEspecialidad, nombre, apellidoP, apellidoM, telefono, direccion, correo, fechaNacimiento)
+                    (idEspecialidad, nombre, apellidoP, apellidoM, telefono, direccion, correo, fechaNacimiento, licencia)
                     VALUES
-                    (@idEspecialidad, @nombre, @apellidoP, @apellidoM, @telefono, @direccion, @correo, @fechaNacimiento)";
+                    (@idEspecialidad, @nombre, @apellidoP, @apellidoM, @telefono, @direccion, @correo, @fechaNacimiento, @licencia)";
 
             await con.ExecuteAsync(query, doctor);
         }
